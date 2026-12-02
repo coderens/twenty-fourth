@@ -7,7 +7,7 @@ const products = [
   { name: "Squad Jersey 24", type: "JERSEYS", price: "₱1,250", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", tag: "NEW" },
   { name: "Heavyweight Box Tee", type: "STREETWEAR", price: "₱950", image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85", tag: "RESTOCK" },
   { name: "Vintage Bomber Jacket", type: "VINTAGE", price: "₱2,450", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85", tag: "01 OF 3" },
-  { name: "Wide Cargo Pants", type: "STREETWEAR", price: "₱1,650", image: "https://images.unsplash.com/photo-151 pantalon?auto=format&fit=crop&w=900&q=85", tag: "DROP 07" },
+  { name: "Wide Cargo Pants", type: "STREETWEAR", price: "₱1,650", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85", tag: "DROP 07" },
   { name: "Squad Cap", type: "ACCESSORIES", price: "₱750", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85", tag: "NEW" },
   { name: "Everyday Heavy Tee", type: "STREETWEAR", price: "₱890", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85", tag: "DROP 07" },
 ];
