@@ -1,72 +1,38 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Instagram, Menu, X, Plus, Minus, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ArrowDownRight, Menu, X, ShoppingBag } from "lucide-react";
 
 const products = [
-  { id: 1, name: "Essential Heavy Hoodie", category: "APPAREL", price: "₱2,490", tag: "BEST SELLER", color: "BLACK", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85" },
-  { id: 2, name: "Twenty-Fourth Box Tee", category: "APPAREL", price: "₱1,290", tag: "NEW", color: "WHITE", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" },
-  { id: 3, name: "Core Logo Cap", category: "ACCESSORIES", price: "₱990", tag: "LIMITED", color: "BLACK", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85" },
-  { id: 4, name: "Studio Graphic Tee", category: "APPAREL", price: "₱1,490", tag: "DROP 001", color: "CHARCOAL", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85" },
+  { name: "Squad Jersey 24", type: "JERSEYS", price: "₱1,250", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", tag: "NEW" },
+  { name: "Heavyweight Box Tee", type: "STREETWEAR", price: "₱950", image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85", tag: "RESTOCK" },
+  { name: "Vintage Bomber Jacket", type: "VINTAGE", price: "₱2,450", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85", tag: "01 OF 3" },
+  { name: "Wide Cargo Pants", type: "STREETWEAR", price: "₱1,650", image: "https://images.unsplash.com/photo-151 pantalon?auto=format&fit=crop&w=900&q=85", tag: "DROP 07" },
+  { name: "Squad Cap", type: "ACCESSORIES", price: "₱750", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85", tag: "NEW" },
+  { name: "Everyday Heavy Tee", type: "STREETWEAR", price: "₱890", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85", tag: "DROP 07" },
 ];
 
-const stories = [
-  { no: "01", title: "BUILT FOR THE IN-BETWEEN", type: "CAMPAIGN / 2026", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85" },
-  { no: "02", title: "THE CITY NEVER STANDS STILL", type: "CULTURE / PEOPLE", image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1300&q=85" },
-  { no: "03", title: "PLAY YOUR OWN GAME", type: "ESPORTS / COMMUNITY", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1300&q=85" },
-];
+const nav = [["SHOP","shop"],["LOOKBOOK","lookbook"],["ESPORTS","esports"],["JOURNAL","journal"],["ABOUT","about"],["CONTACT","contact"]];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("ALL");
-  const [cart, setCart] = useState<number[]>([]);
-  const [activeProduct, setActiveProduct] = useState<number | null>(null);
-  const filtered = useMemo(() => filter === "ALL" ? products : products.filter(p => p.category === filter), [filter]);
-  const selected = products.find(p => p.id === activeProduct);
-
-  const addToBag = (id: number) => setCart(current => [...current, id]);
-  const go = (id: string) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
-
+  const [bag, setBag] = useState<string[]>([]);
+  const [active, setActive] = useState<string | null>(null);
+  const visible = products.filter(p => filter === "ALL" || p.type === filter || (filter === "VINTAGE" && p.type === "VINTAGE"));
+  const selected = products.find(p => p.name === active);
+  const scroll = (id: string) => { setMenu(false); document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); };
   return <main>
-    <div className="announcement">INDEPENDENT UNIFORM — DROP 001 IS NOW LIVE <span>✳</span> WORLDWIDE SHIPPING SOON</div>
-    <header className="header">
-      <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}>TWENTY<span>—</span>FOURTH</a>
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        {[["HOME","home"],["SHOP","shop"],["LOOKBOOK","lookbook"],["ESPORTS","esports"],["JOURNAL","journal"]].map(([label,id]) => <button key={id} onClick={() => go(id)}>{label}</button>)}
-      </nav>
-      <div className="header-actions"><button className="bag" onClick={() => go("shop")} aria-label="Open shopping collection"><ShoppingBag size={17}/><span>BAG ({cart.length})</span></button><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button></div>
-    </header>
-
-    <section className="hero" id="home">
-      <div className="hero-image"></div><div className="hero-shade"></div>
-      <div className="hero-top"><span>INDEPENDENT LABEL / EST. 2024</span><span>MANILA, PHILIPPINES ↗</span></div>
-      <div className="hero-content"><p className="eyebrow light">A NEW STANDARD OF EVERYDAY UNIFORM</p><h1>THE FUTURE<br/>IS <i>YOURS.</i></h1><div className="hero-bottom"><p>Made for the ones who move<br/>culture forward.</p><button className="circle-link" onClick={() => go("shop")} aria-label="Explore collection"><ArrowDownRight size={27}/></button><span>SCROLL TO EXPLORE ↓</span></div></div>
-      <div className="hero-index">T—24 / 001</div>
-    </section>
-
-    <section className="intro section-pad">
-      <p className="eyebrow">01 / OUR POINT OF VIEW</p><div><h2>NOT HERE TO<br/>FOLLOW. <span>HERE TO</span><br/><span>MOVE THINGS.</span></h2><div className="intro-copy"><p>TWENTY-FOURTH is an independent uniform for a generation that creates its own direction. Rooted in street culture, built around community, and made to be lived in.</p><a className="text-link" href="#lookbook">DISCOVER OUR WORLD <ArrowUpRight size={16}/></a></div></div>
-    </section>
-
-    <section className="shop section-pad" id="shop">
-      <div className="section-heading"><div><p className="eyebrow">02 / THE COLLECTION</p><h2>DROP <span>001</span></h2></div><p className="section-note">THE EVERYDAY, REDEFINED.<br/>DESIGNED TO OUTLAST THE MOMENT.</p></div>
-      <div className="filters">{["ALL","APPAREL","ACCESSORIES"].map(f => <button key={f} className={filter===f?"filter active":"filter"} onClick={() => setFilter(f)}>{f}</button>)}</div>
-      <div className="product-grid">{filtered.map((p,i) => <article className="product" key={p.id}><button className="product-image" onClick={() => setActiveProduct(p.id)} aria-label={"View "+p.name}><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><span className="quick-view">QUICK VIEW <ArrowUpRight size={15}/></span></button><div className="product-meta"><div><p>{p.name}</p><span>{p.color} / {p.category}</span></div><strong>{p.price}</strong></div><button className="add-button" onClick={() => addToBag(p.id)}>ADD TO BAG <Plus size={14}/></button></article>)}</div>
-      <div className="center-link"><a className="text-link" href="#shop">VIEW THE COLLECTION <ArrowUpRight size={16}/></a></div>
-    </section>
-
-    <section className="manifesto"><div className="manifesto-image"></div><div className="manifesto-content"><p className="eyebrow light">03 / THE TWENTY-FOURTH MINDSET</p><h2>MAKE<br/>YOUR<br/><i>OWN</i><br/>LANE.</h2><p>There is no blueprint for what comes next. That's the point. Stay curious, stay in motion, and make it yours.</p><a className="text-link light-link" href="#journal">READ OUR JOURNAL <ArrowUpRight size={16}/></a></div><span className="manifesto-stamp">T—24<br/>IN MOTION</span></section>
-
-    <section className="lookbook section-pad" id="lookbook"><div className="section-heading"><div><p className="eyebrow">04 / VISUAL DIARY</p><h2>THE <span>LOOKBOOK</span></h2></div><p className="section-note">A STUDY OF PEOPLE, PLACES<br/>AND EVERYTHING IN BETWEEN.</p></div><div className="story-grid">{stories.slice(0,2).map(s => <article className="story" key={s.no}><div className="story-image"><img src={s.image} alt={s.title}/><span>{s.no}</span></div><p className="eyebrow">{s.type}</p><h3>{s.title}</h3></article>)}</div></section>
-
-    <section className="esports" id="esports"><div className="esports-image"></div><div className="esports-copy"><p className="eyebrow light">05 / BEYOND THE GAME</p><h2>BUILT BY<br/>THE <i>PLAYERS.</i></h2><p>Competition is culture. We celebrate the teams, creators and communities shaping the next era of play.</p><a className="text-link light-link" href="#journal">MEET THE COMMUNITY <ArrowUpRight size={16}/></a></div><span className="esports-label">COMMUNITY / ESPORTS / CULTURE</span></section>
-
-    <section className="journal section-pad" id="journal"><div className="section-heading"><div><p className="eyebrow">06 / NOTES FROM THE WORLD</p><h2>THE <span>JOURNAL</span></h2></div><a className="text-link" href="#journal">ALL STORIES <ArrowUpRight size={16}/></a></div><div className="journal-row">{stories.map(s => <a href="#lookbook" className="journal-item" key={s.no}><span>{s.no}</span><div><small>{s.type}</small><h3>{s.title}</h3></div><ArrowUpRight size={20}/></a>)}</div></section>
-
-    <section className="newsletter"><p className="eyebrow light">STAY IN THE LOOP</p><h2>DON'T MISS<br/><i>WHAT'S NEXT.</i></h2><form onSubmit={e => {e.preventDefault(); alert("Thanks for subscribing to TWENTY-FOURTH.");}}><input type="email" placeholder="YOUR EMAIL ADDRESS" required/><button type="submit" aria-label="Subscribe"><ArrowUpRight/></button></form><small>DROP ALERTS, STORIES AND THINGS WORTH KNOWING. NO NOISE.</small></section>
-
-    <footer className="footer"><div className="footer-top"><a className="wordmark footer-mark" href="#home">TWENTY<span>—</span>FOURTH</a><p>INDEPENDENT UNIFORM<br/>FOR THE NEXT GENERATION.</p><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="social">INSTAGRAM <Instagram size={16}/></a></div><div className="footer-bottom"><span>© 2026 TWENTY-FOURTH STUDIO</span><span>MANILA, PHILIPPINES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-
-    {selected && <div className="modal-backdrop" onClick={() => setActiveProduct(null)}><div className="product-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setActiveProduct(null)}><X/></button><img src={selected.image} alt={selected.name}/><div><p className="eyebrow">DROP 001 / {selected.category}</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p className="modal-description">An everyday essential, designed with a considered fit and made to move with you.</p><button className="modal-add" onClick={() => {addToBag(selected.id);setActiveProduct(null);}}>ADD TO BAG <Plus size={16}/></button></div></div></div>}
+    <header className="topbar"><a className="brand" href="#home">TWENTY-FOURTH<span>▪</span></a><nav className={menu ? "nav opened" : "nav"}>{nav.map(([label,id])=><button key={id} onClick={()=>scroll(id)}>{label}</button>)}</nav><div className="top-right"><span className="clock">● MNL&nbsp; 12:21:53</span><button onClick={()=>scroll("shop")}>SHOP NOW</button><button className="bag" onClick={()=>scroll("shop")}><ShoppingBag size={13}/> {bag.length}</button><button className="mobile-toggle" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+    <section className="hero" id="home"><div className="hero-photo"/><div className="hero-grain"/><div className="hero-meta"><span>( DROP 07 ) — STREET × VINTAGE</span><span className="lime">TAP IN ↘</span><span>ESPORTS — MNL / CDO</span></div><div className="hero-title">TWENTY-FOURTH</div><div className="hero-foot"><p className="script">Streetwear for the squad.</p><p className="hero-description">Vintage finds, heavy streetwear and<br/> custom esports jerseys — for players, clans<br/> and everyone who lives the grind.</p><button onClick={()=>scroll("shop")}>SHOP DROP 07 <ArrowUpRight size={15}/></button></div></section>
+    <section className="ticker"><div>DROP 07 • OUT NOW • SHIPS NATIONWIDE • CASH • MAYA • COD • DROP 07 • OUT NOW •</div></section>
+    <section className="manifesto" id="about"><p className="kicker">THE BRAND / 001</p><h2>We make clothes for people who play to win.</h2><p>Vintage finds, heavy streetwear and team kits — picked by hand, worn in the lobby, repped everywhere after the match.</p><span className="side-note">— BY THE SQUAD, FOR THE SQUAD.</span></section>
+    <section className="drop-section" id="shop"><div className="drop-head"><p className="kicker">( 01 ) — THE DROP — 06 PIECES</p><h2>Drop 07</h2><p className="drop-sub">A considered mix of streetwear, vintage and squad essentials.</p></div><div className="filters">{["ALL","STREETWEAR","VINTAGE","JERSEYS","ACCESSORIES"].map(f=><button className={filter===f?"selected":""} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div><div className="products">{visible.map((p,i)=><article className="product" key={p.name}><button className="product-photo" onClick={()=>setActive(p.name)}><img src={p.image} alt={p.name}/><span>{p.tag}</span><b>VIEW PIECE ↗</b></button><div className="product-title"><strong>{p.name}</strong><span>{p.price}</span></div><small>{p.type} — TWENTY-FOURTH</small><button className="add" onClick={()=>setBag(v=>[...v,p.name])}>ADD TO BAG <span>＋</span></button></article>)}</div><p className="piece-count">({visible.length.toString().padStart(2,"0")}) pieces</p></section>
+    <section className="lookbook" id="lookbook"><div className="lookbook-image"/><div className="lookbook-copy"><p className="kicker">( 04 ) — LOOKBOOK</p><h2>NIGHT<br/>GRIND</h2><p>Chapter 1 of the Drop 07 lookbook — shot after midnight on empty city streets.</p><button onClick={()=>scroll("journal")}>ENTER THE LOOKBOOK ↗</button></div><span className="look-label">CHAPTER 01 / CONCRETE</span></section>
+    <section className="squad" id="esports"><p className="kicker">( ESPORTS ) — MNL / CDO / CLAN</p><h2>THE SQUADS</h2><p>We don't just dress the squad — we run it. Tryouts, scrims, tournament registrations, team jerseys and an open clan for everyone who wants a team to play with.</p><div className="squad-photo"/><div className="squad-stats"><div><strong>02</strong><small>GAMES</small></div><div><strong>01</strong><small>CLAN</small></div><div><strong>24</strong><small>HOURS IN THE GRIND</small></div></div></section>
+    <section className="journal" id="journal"><div className="journal-image"/><div><p className="kicker">( JOURNAL ) — NOTES FROM THE SHOP & THE SQUADS</p><h2>The Journal</h2><article><span className="lime-tag">LATEST / ESPORTS</span><h3>INSIDE SCRIM WEEK</h3><p>Five nights, forty scrims and a lot of instant noodles. How our squad gets ready for a season.</p><a href="#contact">READ THE STORY ↗</a></article></div></section>
+    <section className="contact" id="contact"><p className="kicker">( SAY HELLO )</p><h2>SAY HELLO</h2><div className="contact-grid"><div><h3>WRITE TO THE SHOP</h3><form onSubmit={e=>{e.preventDefault();alert("Thanks — your message is ready to send.");}}><input placeholder="EMAIL" type="email" required/><input placeholder="SUBJECT" required/><textarea placeholder="MESSAGE" required/><button>SEND MESSAGE ↗</button></form></div><div className="contact-links"><a href="mailto:hello@twenty-fourth.com">CITY <small>MANILA, PHILIPPINES</small></a><a href="mailto:hello@twenty-fourth.com">ONLINE <small>HELLO@TWENTY-FOURTH.COM</small></a><a href="https://instagram.com" target="_blank">SQUAD <small>INSTAGRAM ↗</small></a></div></div></section>
+    <footer><div className="footer-signup"><p className="kicker">GET THE DROP FIRST</p><form onSubmit={e=>{e.preventDefault();alert("You're on the list.");}}><input placeholder="YOUR EMAIL" type="email" required/><button>JOIN ↗</button></form></div><div className="footer-brand">TWENTY-FOURTH<span>▪</span></div><div className="footer-bottom"><span>© TWENTY-FOURTH STUDIO 2026</span><span>MANILA, PHILIPPINES</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+    {selected&&<div className="modal-bg" onClick={()=>setActive(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="modal-x" onClick={()=>setActive(null)}>×</button><img src={selected.image} alt={selected.name}/><div><p className="kicker">DROP 07 / {selected.type}</p><h2>{selected.name}</h2><strong>{selected.price}</strong><p>Selected streetwear and squad essentials. Limited pieces from the current drop.</p><button className="modal-add" onClick={()=>{setBag(v=>[...v,selected.name]);setActive(null);}}>ADD TO BAG ↗</button></div></div></div>}
   </main>;
 }
